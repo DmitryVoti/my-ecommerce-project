@@ -46,11 +46,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Разворачиваем JDK 17 и кэшируем зависимости Maven
-      - name: Set up JDK 17
+      # Разворачиваем JDK 27 и кэшируем зависимости Maven
+      - name: Set up JDK 27
         uses: actions/setup-java@v4
         with:
-          java-version: "17"
+          java-version: "27"
           distribution: "temurin"
           cache: "maven"
           cache-dependency-path: ecommerce-java/pom.xml
