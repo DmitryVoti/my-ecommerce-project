@@ -34,3 +34,27 @@ jobs:
         run: |
           coverage run -m pytest -v
           coverage report -m --fail-under=80
+
+  java-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ecommerce-java
+
+    steps:
+      # Получаем исходный код репозитория
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Разворачиваем JDK 17 и кэшируем зависимости Maven
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "maven"
+          cache-dependency-path: ecommerce-java/pom.xml
+
+      # Запускаем тесты и проверяем покрытие JaCoCo (>= 80%)
+      - name: Run tests and verify coverage
+        run: mvn -B verify
