@@ -1,4 +1,5 @@
 from src.product import Product
+from src.promo_code import PromoCode
 
 
 class ShoppingCart:
@@ -48,9 +49,13 @@ class ShoppingCart:
         else:
             self._items[product_id] = current_qty - quantity
 
-    def calculate_total(self) -> float:
-        """Вычисляет общую стоимость всех товаров в корзине."""
+    def calculate_total(self, promo_code: PromoCode | None = None) -> float:
+        """Вычисляет общую стоимость товаров в корзине с учётом промокода."""
         total = 0.0
         for product_id, qty in self._items.items():
             total += self._products[product_id].price * qty
+
+        if promo_code is not None:
+            total = promo_code.apply(total)
+
         return total
