@@ -1,0 +1,36 @@
+name: CI
+
+# Запускаем пайплайн при push и pull_request в ветки main и master
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Получаем код репозитория
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Разворачиваем окружение Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip" # Кэшируем pip-зависимости по requirements.txt
+
+      # Устанавливаем зависимости из requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Запускаем тесты через pytest под контролем coverage и проверяем порог >= 80%
+      - name: Run tests with coverage check
+        env:
+          PYTHONPATH: .
+        run: |
+          coverage run -m pytest -v
+          coverage report -m --fail-under=80
