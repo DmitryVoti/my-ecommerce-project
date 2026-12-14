@@ -1,6 +1,8 @@
 import pytest
 from src.product import Product
 from src.shopping_cart import ShoppingCart
+from src.promo_code import PromoCode
+
 
 
 def test_add_new_and_existing_item():
@@ -78,3 +80,17 @@ def test_calculate_total():
     cart.add_item(phone, 2)
     cart.add_item(cable, 3)
     assert cart.calculate_total() == 21500.0
+
+
+def test_calculate_total_with_promo_code():
+    cart = ShoppingCart()
+    phone = Product(id="prod_102", name="Смартфон", price=10000.0, stock=5)
+    cart.add_item(phone, 2)
+
+    assert cart.calculate_total() == 20000.0
+
+    promo_10 = PromoCode(code="SPRING10", discount_percent=10.0)
+    assert cart.calculate_total(promo_10) == pytest.approx(18000.0)
+
+    promo_100 = PromoCode(code="FREE100", discount_percent=100.0)
+    assert cart.calculate_total(promo_100) == pytest.approx(0.0)
